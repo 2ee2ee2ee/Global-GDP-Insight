@@ -1,0 +1,9 @@
+{
+  "name": "Global GDP Insight 2024",
+  "description": "Interactive 3D Glass Globe visualizing Global GDP trends with Gemini-powered analysis, Veo video generation, and real-time voice interaction.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
