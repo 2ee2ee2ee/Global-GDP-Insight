@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Country, YearOption } from '../types';
+import { YEAR_OPTIONS } from '../constants';
 import { X, TrendingUp, MapPin, History } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, LineChart, Line, CartesianGrid } from 'recharts';
 
@@ -76,12 +77,12 @@ const CountryDetail: React.FC<CountryDetailProps> = ({ country, currentYear, onC
           </div>
 
           {/* Year Toggle */}
-          <div className="mt-4 flex gap-1 bg-black/40 p-1 rounded-lg w-fit">
-                {[2023, 2020, 2010, 2000].map(y => (
+          <div className="mt-4 flex flex-wrap gap-1 bg-black/40 p-2 rounded-lg w-full">
+                {YEAR_OPTIONS.map(y => (
                     <button
                         key={y}
                         onClick={() => onYearChange(y as YearOption)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${currentYear === y ? 'bg-blue-600 text-white shadow-md' : 'text-white/40 hover:text-white hover:bg-white/5'}`}
+                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all flex-1 text-center min-w-[50px] ${currentYear === y ? 'bg-blue-600 text-white shadow-md' : 'text-white/40 hover:text-white hover:bg-white/5'}`}
                     >
                         {y}
                     </button>

@@ -1,6 +1,6 @@
 import { Country, YearOption } from './types';
 
-export const YEAR_OPTIONS: YearOption[] = [2023, 2020, 2010, 2000];
+export const YEAR_OPTIONS: YearOption[] = [2023, 2022, 2021, 2020, 2019, 2018, 2010, 2000];
 
 // Mapping TopoJSON Numeric IDs to ISO Alpha-3
 export const NUMERIC_TO_ISO: Record<string, string> = {
@@ -65,14 +65,19 @@ const REAL_PROVINCES: Record<string, string[]> = {
   "TUR": ["Istanbul", "Ankara", "Izmir", "Bursa", "Antalya", "Adana", "Konya", "Gaziantep"],
   "SAU": ["Riyadh", "Makkah", "Eastern Province", "Madinah", "Asir", "Jizan", "Al-Qassim"],
   "NLD": ["North Holland", "South Holland", "North Brabant", "Gelderland", "Utrecht", "Overijssel"],
-  "CHE": ["Zurich", "Bern", "Vaud", "Geneva", "St. Gallen", "Aargau"]
+  "CHE": ["Zurich", "Bern", "Vaud", "Geneva", "St. Gallen", "Aargau"],
+  "NZL": ["Auckland", "Canterbury", "Wellington", "Waikato", "Bay of Plenty", "Manawatū-Whanganui", "Otago", "Northland"]
 };
 
 // Simplified mock data generator
 const generateHistory = (base2023: number): { year: number; value: number }[] => {
   return [
     { year: 2023, value: base2023 },
-    { year: 2020, value: Math.round(base2023 * 0.92) },
+    { year: 2022, value: Math.round(base2023 * 0.96) },
+    { year: 2021, value: Math.round(base2023 * 0.92) },
+    { year: 2020, value: Math.round(base2023 * 0.88) },
+    { year: 2019, value: Math.round(base2023 * 0.90) },
+    { year: 2018, value: Math.round(base2023 * 0.86) },
     { year: 2010, value: Math.round(base2023 * 0.65) },
     { year: 2000, value: Math.round(base2023 * 0.45) },
   ];
@@ -125,7 +130,8 @@ const COUNTRY_DEFINITIONS = [
   { id: "TUR", name: "Turkey", capital: "Ankara", gdp: 1108, desc: "A strategic industrial and commercial hub bridging Europe and Asia." },
   { id: "SAU", name: "Saudi Arabia", capital: "Riyadh", gdp: 1069, desc: "The largest economy in the Middle East, possessing massive oil reserves." },
   { id: "NLD", name: "Netherlands", capital: "Amsterdam", gdp: 1092, desc: "A key European logistics hub with highly efficient agriculture and trade." },
-  { id: "CHE", name: "Switzerland", capital: "Bern", gdp: 869, desc: "A global center for finance, banking, pharmaceuticals, and high-tech manufacturing." }
+  { id: "CHE", name: "Switzerland", capital: "Bern", gdp: 869, desc: "A global center for finance, banking, pharmaceuticals, and high-tech manufacturing." },
+  { id: "NZL", name: "New Zealand", capital: "Wellington", gdp: 253, desc: "A highly developed free-market economy driven by agriculture, tourism, and innovation." }
 ];
 
 // Generate Base MOCK_COUNTRIES object from detailed list

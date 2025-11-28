@@ -35,7 +35,7 @@ export interface ChatMessage {
   image?: string; 
 }
 
-export type YearOption = 2023 | 2020 | 2010 | 2000;
+export type YearOption = 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2010 | 2000;
 
 // Gemini Types
 export interface GenerationConfig {

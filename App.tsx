@@ -3,7 +3,7 @@ import WorldGlobe from './components/WorldGlobe';
 import CountryDetail from './components/CountryDetail';
 import AIPanel from './components/AIPanel';
 import { Country, YearOption } from './types';
-import { getCountryData, ISO_TO_NAME, NUMERIC_TO_ISO } from './constants';
+import { getCountryData, ISO_TO_NAME, NUMERIC_TO_ISO, YEAR_OPTIONS } from './constants';
 import { Search } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -62,7 +62,7 @@ const App: React.FC = () => {
             </p>
           </div>
 
-          {/* Right Side: Search + Years */}
+          {/* Right Side: Search */}
           <div className="flex flex-col items-end gap-4 pointer-events-auto">
               
               {/* Search Bar */}
@@ -101,21 +101,25 @@ const App: React.FC = () => {
                     </div>
                 )}
               </div>
+          </div>
+      </div>
 
-              {/* Year Selector */}
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-1 flex">
-                {[2023, 2020, 2010, 2000].map(y => (
+      {/* Bottom Left: Year Selector */}
+      <div className="absolute bottom-8 left-8 z-30 pointer-events-auto">
+         <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3 flex flex-col gap-2 shadow-2xl">
+            <div className="text-[10px] uppercase tracking-widest text-white/30 font-bold px-1">Timeline</div>
+            <div className="flex gap-1">
+                {YEAR_OPTIONS.map(y => (
                     <button
                         key={y}
-                        onClick={() => setSelectedYear(y as YearOption)}
-                        className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${selectedYear === y ? 'bg-white text-black shadow-lg' : 'text-white/60 hover:text-white'}`}
+                        onClick={() => setSelectedYear(y)}
+                        className={`px-3 py-2 rounded-lg text-xs font-bold transition-all ${selectedYear === y ? 'bg-white text-black shadow-lg scale-105' : 'text-white/60 hover:text-white hover:bg-white/10'}`}
                     >
                         {y}
                     </button>
                 ))}
-              </div>
-
-          </div>
+            </div>
+         </div>
       </div>
 
       {/* Main 3D Stage */}
